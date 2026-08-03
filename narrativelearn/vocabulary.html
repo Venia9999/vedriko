@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary — NarrativeLearn</title>
+<meta name="description" content="Learn key vocabulary from the narrative text story with interactive flip flashcards.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="vocabulary">
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navlearn navbar-expand-lg">
+  <div class="container">
+    <a class="navbar-brand" href="index.html">
+      <span class="brand-mark"><i class="bi bi-book-half"></i></span>
+      NarrativeLearn
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <i class="bi bi-list" style="font-size:1.6rem;"></i>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+        <li class="nav-item"><a class="nav-link" data-nav="home" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="material" href="material.html">Material</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="story" href="story.html">Story</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="vocabulary" href="vocabulary.html">Vocabulary</a></li>
+        <li class="nav-item"><a class="nav-link" data-nav="quiz" href="quiz.html">Quiz</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- ================= PROGRESS STEPPER ================= -->
+<div class="container">
+  <div class="path-stepper" data-current="vocabulary"></div>
+</div>
+
+<!-- ================= PAGE HEADER ================= -->
+<div class="container section-py pb-0 text-center">
+  <span class="section-label"><i class="bi bi-translate"></i> Chapter 3</span>
+  <h1 class="section-heading">Vocabulary from the Story</h1>
+  <p class="text-muted-brand mx-auto" style="max-width:600px;">Tap each card to flip it and reveal the meaning in Indonesian. These words were taken directly from "The Wise Deer and the Golden Forest".</p>
+</div>
+
+<div class="container section-py pt-4">
+
+  <!-- progress -->
+  <div class="d-flex align-items-center gap-3 mb-4 mx-auto" style="max-width:420px;">
+    <span class="text-muted-brand" style="font-size:0.82rem; white-space:nowrap;">Cards flipped</span>
+    <div class="vocab-progress-bar flex-grow-1">
+      <div class="vocab-progress-fill" id="vocabProgressFill"></div>
+    </div>
+    <span class="text-muted-brand fw-semibold" style="font-size:0.82rem;" id="vocabProgressText">0/14</span>
+  </div>
+
+  <div class="row g-3 g-md-4" id="flashcardGrid">
+    <!-- cards injected by JS -->
+  </div>
+
+  <div class="text-center mt-5">
+    <a href="quiz.html" class="btn btn-brand-primary btn-lg-pill">
+      Continue to Quiz <i class="bi bi-arrow-right ms-1"></i>
+    </a>
+  </div>
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer-brand">
+  <div class="container">
+    <div class="row align-items-center g-3">
+      <div class="col-md-6 d-flex align-items-center gap-2">
+        <span class="brand-mark"><i class="bi bi-book-half"></i></span>
+        <div>
+          <div class="fw-semibold">NarrativeLearn</div>
+          <div class="text-muted-brand" style="font-size:0.8rem;">Interactive English Learning Media</div>
+        </div>
+      </div>
+      <div class="col-md-6 text-md-end">
+        <p class="text-muted-brand mb-0" style="font-size:0.82rem;">Media Pembelajaran — Program MBKM Asistensi Mengajar · Bahasa Inggris Kelas X</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="js/main.js"></script>
+<script>
+const vocabList = [
+  { word: "Village",      pos: "noun",      meaning: "Desa",           example: "He lived in a small village." },
+  { word: "Forest",       pos: "noun",      meaning: "Hutan",          example: "The deer lived deep in the forest." },
+  { word: "Hunter",       pos: "noun",      meaning: "Pemburu",        example: "The hunter walked into the forest." },
+  { word: "Mysterious",   pos: "adjective", meaning: "Misterius",      example: "A mysterious deer lived in the forest." },
+  { word: "Trapped",      pos: "adjective", meaning: "Terjebak",       example: "The deer was trapped in a net." },
+  { word: "Frightened",   pos: "adjective", meaning: "Ketakutan",      example: "The deer looked frightened." },
+  { word: "Greedy",       pos: "adjective", meaning: "Serakah",        example: "The greedy hunters wanted money." },
+  { word: "Bravely",      pos: "adverb",    meaning: "Dengan berani",  example: "Arka bravely stood in front of the deer." },
+  { word: "Escape",       pos: "verb",      meaning: "Melarikan diri", example: "The deer managed to escape." },
+  { word: "Grateful",     pos: "adjective", meaning: "Berterima kasih",example: "The deer was grateful to Arka." },
+  { word: "Courage",      pos: "noun",      meaning: "Keberanian",     example: "His courage saved the deer's life." },
+  { word: "Harvested",    pos: "verb",      meaning: "Dipanen",        example: "The golden rice was harvested." },
+  { word: "Prosperous",   pos: "adjective", meaning: "Makmur",         example: "They lived a prosperous life." },
+  { word: "Kind-hearted", pos: "adjective", meaning: "Baik hati",      example: "Arka was known as a kind-hearted boy." }
+];
+
+const grid = document.getElementById('flashcardGrid');
+let flippedCount = 0;
+const flippedTracker = new Set();
+
+vocabList.forEach((item, idx) => {
+  const col = document.createElement('div');
+  col.className = 'col-6 col-md-4 col-lg-3';
+  col.innerHTML = `
+    <div class="flip-card" data-index="${idx}">
+      <div class="flip-card-inner">
+        <div class="flip-face flip-front">
+          <div class="word">${item.word}</div>
+          <div class="pos">${item.pos}</div>
+          <div class="hint"><i class="bi bi-arrow-repeat"></i> Tap to flip</div>
+        </div>
+        <div class="flip-face flip-back">
+          <div class="meaning">${item.meaning}</div>
+          <div class="example">"${item.example}"</div>
+        </div>
+      </div>
+    </div>`;
+  grid.appendChild(col);
+});
+
+grid.addEventListener('click', (e) => {
+  const card = e.target.closest('.flip-card');
+  if (!card) return;
+  card.classList.toggle('flipped');
+
+  const idx = card.getAttribute('data-index');
+  if (card.classList.contains('flipped') && !flippedTracker.has(idx)) {
+    flippedTracker.add(idx);
+    flippedCount = flippedTracker.size;
+    updateProgress();
+  }
+});
+
+function updateProgress() {
+  const total = vocabList.length;
+  const pct = Math.round((flippedCount / total) * 100);
+  document.getElementById('vocabProgressFill').style.width = pct + '%';
+  document.getElementById('vocabProgressText').textContent = `${flippedCount}/${total}`;
+}
+</script>
+</body>
+</html>
